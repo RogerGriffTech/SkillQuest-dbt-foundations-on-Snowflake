@@ -13,6 +13,12 @@ Set up a dbt project against Snowflake and build a clean staging and marts layer
 5) A short note: the difference between view, table, incremental and ephemeral, and when you would choose each.
 6) GitHub link plus the output of dbt build.
 
-### Grading rubric · up to 25 XP
+### Grading Rubric — Up to 25 XP
 
-Project setup and safe credentials: 5. Sources and staging done correctly: 8. ref() and lineage: 6. Materializations explained with good choices: 6.
+| Grading Criteria | Maximum XP |
+|---|---:|
+| Project setup and safe credentials | 5 |
+| Sources and staging done correctly | 8 |
+| ref() and lineage | 6 |
+| Materializations explained with good choices | 6 |
+| **Total** | **25** |
