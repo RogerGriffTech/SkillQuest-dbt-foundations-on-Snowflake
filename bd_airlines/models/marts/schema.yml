@@ -1,0 +1,82 @@
+version: 2
+
+models:
+  - name: fct_bookings
+    description: >
+      Analytics-ready booking fact table combining passenger
+      booking records with flight schedule attributes and
+      derived business metrics.
+      Grain: one row per passenger booking for a flight.
+
+    columns:
+      - name: booking_id
+        description: Unique passenger booking identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: flight_id
+        description: Identifier of the associated flight.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_flights')
+                field: flight_id
+
+      - name: seat_capacity
+        description: >
+          Total seat capacity of the associated flight.
+          Non-additive at the booking grain because capacity
+          is repeated across bookings for the same flight.
+
+      - name: route
+        description: Directional origin-to-destination route.
+        data_tests:
+          - not_null
+
+      - name: flight_duration_minutes
+        description: Scheduled flight duration in minutes.
+        data_tests:
+          - not_null
+
+      - name: booking_lead_time_days
+        description: >
+          Complete elapsed 24-hour periods between
+          booking time and scheduled departure.
+        data_tests:
+          - not_null
+
+      - name: is_confirmed
+        description: Indicator for confirmed bookings.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false
+
+      - name: is_cancelled
+        description: Indicator for cancelled bookings.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false
+
+      - name: is_pending
+        description: Indicator for pending bookings.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false
+
+      - name: confirmed_ticket_value
+        description: >
+          Ticket price for confirmed bookings and zero
+          otherwise. Does not represent recognized revenue.
+        data_tests:
+          - not_null
