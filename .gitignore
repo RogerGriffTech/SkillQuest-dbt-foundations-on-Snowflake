@@ -1,0 +1,25 @@
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+profiles.yml
+*.pem
+*.p8
+*.key
+
+# dbt generated artifacts
+target/
+dbt_packages/
+logs/
+.user.yml
+
+# IDE configuration
+.vscode/
