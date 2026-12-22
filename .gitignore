@@ -23,3 +23,6 @@ logs/
 
 # IDE configuration
 .vscode/
+
+# Generated synthetic datasets
+data/
