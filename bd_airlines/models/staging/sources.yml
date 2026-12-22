@@ -1,0 +1,38 @@
+version: 2
+
+sources:
+  - name: raw
+    description: >
+      Raw operational data for Big Data Airlines,
+      generated synthetically and loaded into Snowflake.
+
+    database: BD_AIRLINES
+    schema: RAW
+
+    tables:
+      - name: flights
+        identifier: RAW_FLIGHTS
+        description: >
+          Raw flight schedule records containing flight
+          identifiers, routes, departure and arrival times,
+          aircraft information, seat capacity and flight status.
+          Grain: one row per scheduled flight instance.
+
+      - name: bookings
+        identifier: RAW_BOOKINGS
+        description: >
+          Raw passenger booking records containing booking
+          identifiers, flight references, passenger identifiers,
+          cabin classes, ticket prices, booking statuses
+          and sales channels.
+          Grain: one row per passenger booking for a flight.
+
+        config:
+          loaded_at_field: LOADED_AT
+          freshness:
+            warn_after:
+              count: 24
+              period: hour
+            error_after:
+              count: 7
+              period: day
