@@ -1,0 +1,95 @@
+version: 2
+
+models:
+  - name: stg_flights
+    description: >
+      Cleaned and standardized flight schedule records.
+      Grain: one row per scheduled flight instance.
+
+    columns:
+      - name: flight_id
+        description: Unique flight instance identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: departure_time
+        data_tests:
+          - not_null
+
+      - name: arrival_time
+        data_tests:
+          - not_null
+
+      - name: seat_capacity
+        data_tests:
+          - not_null
+
+      - name: flight_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - SCHEDULED
+                  - CANCELLED
+
+  - name: stg_bookings
+    description: >
+      Cleaned and standardized passenger booking records.
+      Grain: one row per passenger booking for a flight.
+
+    columns:
+      - name: booking_id
+        description: Unique passenger booking identifier.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: flight_id
+        description: Identifier of the associated flight.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_flights')
+                field: flight_id
+
+      - name: passenger_id
+        data_tests:
+          - not_null
+
+      - name: booking_time
+        data_tests:
+          - not_null
+
+      - name: ticket_price
+        data_tests:
+          - not_null
+
+      - name: cabin_class
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - ECONOMY
+                  - BUSINESS
+                  - FIRST
+
+      - name: booking_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - CONFIRMED
+                  - CANCELLED
+                  - PENDING
+
+      - name: booking_channel
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - WEB
+                  - MOBILE
+                  - TRAVEL_AGENT
+                  - CALL_CENTER
